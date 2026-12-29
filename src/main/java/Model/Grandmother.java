@@ -13,10 +13,10 @@ import java.util.logging.Logger;
 @Data
 public class Grandmother extends Character {
 
-    ImageIcon imagePlayerDown = new ImageIcon("src/main/resources/images/player_down.png");
-    ImageIcon imagePlayerRight = new ImageIcon("src/main/resources/images/player_right.png");
-    ImageIcon imagePlayerLeft = new ImageIcon("src/main/resources/images/player_left.png");
-    ImageIcon imagePlayerUp = new ImageIcon("src/main/resources/images/player_up.png");
+    ImageIcon imagePlayerDown = Resources.icon("player_down.png");
+    ImageIcon imagePlayerRight = Resources.icon("player_right.png");
+    ImageIcon imagePlayerLeft = Resources.icon("player_left.png");
+    ImageIcon imagePlayerUp = Resources.icon("player_up.png");
 
     private Image player;
     private final Map map;
@@ -51,7 +51,7 @@ public class Grandmother extends Character {
      * @ArrayList<Employer> robots - array of enemyes
      * */
     public void use(ArrayList<Robot> robots, GameOver door, Controller controller) {
-        if (itemHold == "sword") {
+        if ("sword".equals(itemHold)) {
             for (Robot robot : robots) {
                 switch (heroWay) {
                     case 1:
@@ -60,18 +60,21 @@ public class Grandmother extends Character {
                                 robot.setHealthPower(robot.getHealthPower() - super.getDamage());
                             }
                         }
+                        break;
                     case 2:
                         if (super.getPosition_y() + 15 >= robot.getPosition_y() - 15 && super.getPosition_y() + 15 <= robot.getPosition_y() + 46) {
                             if (robot.getPosition_x() >= super.getPosition_x() + 31 && robot.getPosition_x() <= super.getPosition_x() + 41) {
                                 robot.setHealthPower(robot.getHealthPower() - super.getDamage());
                             }
                         }
+                        break;
                     case 3:
                         if (super.getPosition_x() + 15 >= robot.getPosition_x() - 15 && super.getPosition_x() + 15 <= robot.getPosition_x() + 46) {
                             if (robot.getPosition_y() + 31 <= super.getPosition_y() && robot.getPosition_y() + 31 >= super.getPosition_y() - 10) {
                                 robot.setHealthPower(robot.getHealthPower() - super.getDamage());
                             }
                         }
+                        break;
                     case 4:
                         if (super.getPosition_x() + 15 >= robot.getPosition_x() - 15 && super.getPosition_x() + 15 <= robot.getPosition_x() + 46) {
                             if (robot.getPosition_y() >= super.getPosition_y() + 31 && robot.getPosition_y() <= super.getPosition_y() + 41) {
@@ -81,7 +84,7 @@ public class Grandmother extends Character {
                 }
             }
         }
-        if (itemHold == "key") {
+        if ("key".equals(itemHold)) {
             if (door.try_open(this)) {
                 controller.setWin_game(true);
                 logger.info("Game over, you win");

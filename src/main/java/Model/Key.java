@@ -10,7 +10,7 @@ public class Key extends Thing{
     int x;
     int y;
     Image image;
-    ImageIcon imageKey = new ImageIcon("src/main/resources/images/key.png");
+    ImageIcon imageKey = Resources.icon("key.png");
 
     public Key(boolean picked_up) {
         super(picked_up);

@@ -38,7 +38,7 @@ public class Controller extends JPanel implements ActionListener {
 
 
 
-    public Controller(GamePanel gp, Grandmother grandmother, ArrayList<Robot> robots, BufferedImage image, Map map, Drug drug, Weapon weapon, Key key, GameOver door, Dimension screen) throws AWTException {
+    public Controller(GamePanel gp, Grandmother grandmother, ArrayList<Robot> robots, BufferedImage image, Map map, Drug drug, Weapon weapon, Key key, GameOver door, Dimension screen) {
         this.background = image;
         this.gamePanel = gp;
         this.grandmother = grandmother;
@@ -55,7 +55,7 @@ public class Controller extends JPanel implements ActionListener {
 
     private static Logger logger = Logger.getLogger(Controller.class.getName());
 
-    public void initGame() throws AWTException {
+    public void initGame() {
         timer = new Timer(50, this);
         timer.start();
     }
@@ -103,9 +103,7 @@ public class Controller extends JPanel implements ActionListener {
         if (inGame) {
             move();
             updating_list_enemy();
-            for (Robot robot: robots) {
-                moveEnemy();
-            }
+            moveEnemy();
             checkItemPickedUp();
         }
         gamePanel.drawElements();
@@ -141,7 +139,7 @@ public class Controller extends JPanel implements ActionListener {
 
 
     public void save_game() throws IOException {
-        FileWriter file = new FileWriter("src/main/resources/constructor/save_game.txt");
+        FileWriter file = new FileWriter("save_game.txt");
         file.write("Grandmother_x " + grandmother.getPosition_x()
                 +"\nGrandmother_y " + grandmother.getPosition_y()
                 +"\nCount_enemy " + robots.size()
@@ -154,14 +152,14 @@ public class Controller extends JPanel implements ActionListener {
 
     /** check if enemy is dead, and remove him from the array if he is **/
     public void updating_list_enemy(){
-        if (!robots.isEmpty()) {
-            for (int a = 0; a < robots.size(); a++){
-                if (robots.get(a).getHealthPower() <= 0) {
-                    robots.remove(robots.get(a));
-                    logger.info("enemy was killed");
-                }
-            }
+        if (robots.removeIf(robot -> robot.getHealthPower() <= 0)) {
+            logger.info("enemy was killed");
         }
+    }
+
+    /** stops the game clock: tests step the game themselves **/
+    public void stopClock(){
+        timer.stop();
     }
 
     public void playerInteraction(){

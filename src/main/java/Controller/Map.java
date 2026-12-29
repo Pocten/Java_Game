@@ -1,16 +1,10 @@
 package Controller;
 
-import lombok.Data;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
-@Data
 public class Map {
-
-    public Map () throws AWTException {
-        Robot r = new Robot();
-    }
 
     /**take background and check if the pixels are black @return false otherwise @return false
      @param  image - background
@@ -19,6 +13,10 @@ public class Map {
      @param way - the direction the hero wants to go
      **/
     public boolean CheckPixelColor (BufferedImage image, int x, int y, int way) {
+        // the checks below look up to 6 pixels past the 32x32 sprite: outside the picture is a wall
+        if (x < 6 || y < 6 || x + 38 >= image.getWidth() || y + 38 >= image.getHeight()) {
+            return false;
+        }
         int color;
         int start_x = x;
         int start_y = y;

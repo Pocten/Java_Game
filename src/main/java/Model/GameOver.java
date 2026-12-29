@@ -13,7 +13,7 @@ public class GameOver{
     private int y;
 
     public GameOver(int x, int y){
-        ImageIcon imageDoor = new ImageIcon("src/main/resources/images/door.png");
+        ImageIcon imageDoor = Resources.icon("door.png");
         this.door = imageDoor.getImage();
         this.x = x;
         this.y = y;

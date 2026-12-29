@@ -10,7 +10,7 @@ public class Weapon extends Thing{
     int x;
     int y;
     Image image;
-    ImageIcon imageWeapon = new ImageIcon("src/main/resources/images/weapon.png");
+    ImageIcon imageWeapon = Resources.icon("weapon.png");
 
     public Weapon(boolean picked_up) {
         super(picked_up);

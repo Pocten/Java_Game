@@ -10,18 +10,17 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.FileReader;
+import java.io.InputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 
 public class GamePanel extends JPanel {
-    BufferedImage image = ImageIO.read(new File("src/main/resources/images/background.png"));
-    BufferedImage win =   ImageIO.read(new File("src/main/resources/images/win.jpg"));
-    BufferedImage lose =  ImageIO.read(new File("src/main/resources/images/lose.png"));
-    FileReader level = new FileReader("src/main/resources/constructor/level1.txt");
+    BufferedImage image = Resources.image("background.png");
+    BufferedImage win =   Resources.image("win.jpg");
+    BufferedImage lose =  Resources.image("lose.png");
+    InputStream level = Resources.level("level1.txt");
 
     Controller controller;
     Grandmother grandmother;
@@ -33,13 +32,13 @@ public class GamePanel extends JPanel {
     Weapon weapon;
     JLabel label;
 
-    public GamePanel(Dimension screen) throws IOException, AWTException {
+    public GamePanel(Dimension screen) throws IOException {
         Scanner scan = new Scanner(level);
         int i = 0;
         int[] level_data = new int[6];
 
         while(scan.hasNextLine()){
-            level_data[i] = Integer.parseInt(scan.nextLine());
+            level_data[i] = Integer.parseInt(scan.nextLine().trim());
             i++;
         }
 
@@ -56,7 +55,7 @@ public class GamePanel extends JPanel {
         add(label);
 
         for (int a = 0; a < level_data[3]; a++){
-            robots.add(new Robot(512+(a*50), 160, level_data[4],level_data[5], map, image));
+            robots.add(new Robot(512+(a*48), 128, level_data[4],level_data[5], map, image));
         }
 
         drug = new Drug(false);
@@ -72,7 +71,7 @@ public class GamePanel extends JPanel {
 
 
     public void drawElements() {
-        label.setText("Health: " + grandmother.getHealthPower() + "Damage: " + grandmother.getDamage() + "   Inventory: 1) " + grandmother.getInventory()[0] + " 2) " + grandmother.getInventory()[1] + " Holden item: " + grandmother.getItemHold());
+        label.setText("Health: " + grandmother.getHealthPower() + "   Damage: " + grandmother.getDamage() + "   Inventory: 1) " + grandmother.getInventory()[0] + " 2) " + grandmother.getInventory()[1] + " Holden item: " + grandmother.getItemHold());
         repaint();
 
     }

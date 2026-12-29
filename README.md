@@ -31,8 +31,8 @@
 <br>-Realization of the main functionalities of the game - taking over objects on the map, moving characters, killing robots, etc.
 
 <b>USER MANUAL</b>
-<br>Launching the game: 
-<br>To launch the game - launch the applications in the development environment.
+<br>Launching the game (JDK 25 and Maven): `mvn package`, then `java -jar target/PJV-Game-1.0-SNAPSHOT.jar`
+<br>Keys: arrows move, E uses the item in hand, 1 takes the weapon, 2 takes the key, R writes `save_game.txt`.
 
 <br>Help the dog escape from the robots and run away from home. For this you need the key to the door that hides the robots. You have to kill all the robots to find the key. You do this with an ax and a banana, which restores your health units.
 

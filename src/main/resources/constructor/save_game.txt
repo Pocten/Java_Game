@@ -1,6 +1,0 @@
-Grandmother_x 344
-Grandmother_y 160
-Count_enemy 0
-Drug true
-Weapon true
-Key false
