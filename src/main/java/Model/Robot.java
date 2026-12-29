@@ -11,10 +11,10 @@ import java.util.Random;
 @Data
 public class Robot extends Character{
 
-    ImageIcon imageEnemyDown = new ImageIcon("src/main/resources/images/enemy_down.png");
-    ImageIcon imageEnemyRight = new ImageIcon("src/main/resources/images/enemy_right.png");
-    ImageIcon imageEnemyLeft = new ImageIcon("src/main/resources/images/enemy_left.png");
-    ImageIcon imageEnemyUp = new ImageIcon("src/main/resources/images/enemy_up.png");
+    ImageIcon imageEnemyDown = Resources.icon("enemy_down.png");
+    ImageIcon imageEnemyRight = Resources.icon("enemy_right.png");
+    ImageIcon imageEnemyLeft = Resources.icon("enemy_left.png");
+    ImageIcon imageEnemyUp = Resources.icon("enemy_up.png");
 
     private Image robot;
     private final Map map;
@@ -59,7 +59,8 @@ public class Robot extends Character{
                             return true;
                         }
                     }
-                }else return false;
+                }
+                return false;
             case 2:
                 if (grandmother.getPosition_x()-1 == super.getPosition_x()+31){
                     int y = grandmother.getPosition_y();
@@ -69,7 +70,8 @@ public class Robot extends Character{
                             return true;
                         }
                     }
-                }else return false;
+                }
+                return false;
             case 3:
                 if (grandmother.getPosition_y()+32 == super.getPosition_y()){
                     int x = grandmother.getPosition_x();
@@ -79,7 +81,8 @@ public class Robot extends Character{
                             return true;
                         }
                     }
-                }else return false;
+                }
+                return false;
             case 4:
                 if (grandmother.getPosition_y()-1 == super.getPosition_y()+31){
                     int x = grandmother.getPosition_x();
@@ -90,7 +93,8 @@ public class Robot extends Character{
                         }
                     }
 
-                }else return false;
+                }
+                return false;
             default:
                 return false;
         }

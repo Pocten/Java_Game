@@ -10,7 +10,7 @@ public class Drug extends Thing{
     int x;
     int y;
     Image image;
-    ImageIcon imageHeal = new ImageIcon("src/main/resources/images/drug.png");
+    ImageIcon imageHeal = Resources.icon("drug.png");
 
     public Drug(boolean pickedUp) {
         super(pickedUp);
